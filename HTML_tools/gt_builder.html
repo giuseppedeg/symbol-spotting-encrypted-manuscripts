@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>GT Builder — Cluster Mode</title>
+    <link rel="stylesheet" href="css/shared.css">
+</head>
+<body>
+
+<!-- ── Sidebar ─────────────────────────────────────────────────────── -->
+<div class="sidebar" id="sidebar">
+    <div class="sidebar-brand">
+        <span class="brand-title">⬡ GT Builder</span>
+        <a class="home-link" href="index.html">← home</a>
+    </div>
+
+    <div class="sidebar-section">
+        <div class="section-label">PROGRESS</div>
+        <div class="progress-bar-wrap">
+            <div class="progress-bar-fill" id="progress-fill"></div>
+        </div>
+        <div class="progress-text" id="progress-text">–</div>
+    </div>
+
+    <div class="sidebar-section" style="flex:1; overflow-y:auto; padding-bottom:0; min-height:0;">
+        <div class="section-label">COLLECTIONS</div>
+        <div id="nav-tree"></div>
+    </div>
+
+    <div class="sidebar-section">
+        <div class="section-label">SHOW CLUSTERS</div>
+        <label class="check-row"><input type="checkbox" id="show-labeled"   checked onchange="renderGrid()"> Labeled</label>
+        <label class="check-row"><input type="checkbox" id="show-unlabeled" checked onchange="renderGrid()"> Unlabeled</label>
+        <label class="check-row"><input type="checkbox" id="show-negative"  checked onchange="renderGrid()"> Negative</label>
+    </div>
+
+    <div class="sidebar-section">
+        <div class="section-label">SORT BY</div>
+        <select id="sort-select" onchange="renderGrid()">
+            <option value="id-asc">Cluster ID ↑</option>
+            <option value="size-desc">Size ↓</option>
+            <option value="unlabeled">Unlabeled first</option>
+        </select>
+    </div>
+
+    <div class="sidebar-section actions-section">
+        <button class="btn-full btn-save"   onclick="saveGT()">💾 Save Ground Truth</button>
+        <button class="btn-full btn-import" onclick="document.getElementById('gtImportInput').click()">📂 Import GT</button>
+        <input type="file" id="gtImportInput" accept=".json" style="display:none" onchange="importGT(event)">
+        <button class="btn-full btn-csv"    onclick="exportCSV()">⬇ Export CSV</button>
+    </div>
+</div>
+
+<!-- ── Main ────────────────────────────────────────────────────────── -->
+<div class="main-content">
+    <button class="sidebar-toggle" id="sidebar-toggle" onclick="toggleSidebar()">☰</button>
+
+    <div class="topbar">
+        <div class="topbar-left">
+            <label class="file-label">
+                Load Clustered JSON
+                <input type="file" id="jsonFileInput" accept=".json" onchange="handleFile(event)">
+            </label>
+            <label class="file-label" style="margin-left:12px;">
+                Load Alphabet Labels JSON
+                <input type="file" id="kbFileInput" accept=".json" onchange="handleKBFile(event)">
+            </label>
+        </div>
+        <div class="topbar-right" id="topbar-stats"></div>
+    </div>
+
+    <div class="empty-state" id="empty-state">
+        <div class="empty-icon">◈</div>
+        <div class="empty-title">Load the clustered symbols JSON</div>
+        <div class="empty-sub">Assign labels per cluster — the annotation propagates automatically to every symbol in the cluster. Load the alphabet labels JSON (<code>alphabet_images.json</code>) to populate the label chips.</div>
+    </div>
+
+    <!-- ── Label panel ──────────────────────────────────────────────── -->
+    <div class="label-panel hidden" id="label-panel">
+        <div class="label-panel-left">
+            <div class="cluster-meta">
+                <div class="cluster-title" id="cluster-title">Cluster –</div>
+                <div class="cluster-sub"   id="cluster-sub"></div>
+            </div>
+            <div class="sym-strip-wrap">
+                <div class="sym-strip" id="sym-strip"></div>
+            </div>
+            <div class="nav-btns">
+                <button onclick="navCluster(-1)">← Prev</button>
+                <button onclick="navCluster(+1)">Next →</button>
+            </div>
+            <div class="keyboard-hint">
+                <div class="hint-row"><kbd>←</kbd><kbd>→</kbd> navigate</div>
+                <div class="hint-row"><kbd>N</kbd> mark negative</div>
+                <div class="hint-row"><kbd>U</kbd> clear labels</div>
+            </div>
+        </div>
+
+        <div class="label-panel-right">
+            <div class="label-panel-title">
+                Assign labels to all <span id="cluster-size-lbl" style="color:#0d6efd"></span> symbols in cluster
+                <span class="label-count" id="label-count"></span>
+            </div>
+            <div class="label-alpha-filter" id="label-alpha-filter"></div>
+            <div class="chips-zoom-bar">
+                <span class="chips-zoom-icon">🔍</span>
+                <input type="range" id="chips-zoom" min="14" max="96" step="2" value="18"
+                       oninput="setChipZoom(this.value)" title="Zoom chip images">
+                <button class="chips-zoom-reset" onclick="resetChipZoom()">reset</button>
+            </div>
+            <div class="query-chips-area" id="query-chips-area">
+                <div class="empty-chips">Load a results JSON (or type a free label) to assign labels</div>
+            </div>
+            <div class="free-label-row">
+                <input type="text" id="free-label-input" placeholder="Add free-text label…" onkeydown="handleFreeLabelKey(event)">
+                <button onclick="addFreeLabel()">+ Add</button>
+            </div>
+            <div class="action-row">
+                <button class="btn-negative" id="btn-negative" onclick="toggleNegative()">✕ Mark as negative</button>
+                <button class="btn-clear"    onclick="clearLabels()">↺ Clear all</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ── Resize handle ────────────────────────────────────────────── -->
+    <div class="resize-handle hidden" id="resize-handle" title="Drag to resize">
+        <div class="resize-dots"></div>
+    </div>
+
+    <!-- ── Cluster grid ──────────────────────────────────────────────── -->
+    <div class="grid-header hidden" id="grid-header">
+        <div class="grid-title" id="grid-title">Clusters</div>
+        <div class="grid-search">
+            <input type="text" id="search-input" placeholder="Search cluster ID…" oninput="renderGrid()">
+        </div>
+    </div>
+    <div class="symbol-grid" id="symbol-grid"></div>
+</div>
+
+<div id="loader-overlay" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(255,255,255,0.85); z-index:9999; align-items:center; justify-content:center; flex-direction:column; gap:16px;">
+    <div class="spinner"></div>
+    <p style="color:#888; font-size:0.9em;">Parsing…</p>
+</div>
+
+<script src="js/gt_logic.js"></script>
+</body>
+</html>

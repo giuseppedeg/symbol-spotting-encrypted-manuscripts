@@ -1,0 +1,1 @@
+DISABLE_TQDM = False  # Set to True to disable progress bars during training

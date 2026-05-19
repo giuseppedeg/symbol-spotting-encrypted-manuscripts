@@ -1,0 +1,57 @@
+/* Clusterer-specific: sidebar uses dark bg, main is light */
+.app-container { display: flex; width: 100%; height: 100vh; overflow: hidden; }
+
+/* Override sidebar to use flex column properly */
+.sidebar { padding-top: 0; }
+
+.sidebar-footer {
+    padding: 14px 18px 18px;
+    margin-top: auto;
+    border-top: 1px solid #444;
+}
+
+/* Input group */
+.input-group { display: flex; flex-direction: column; gap: 6px; }
+
+/* Stats block */
+.stats {
+    padding: 10px 18px;
+    background: #2c2e30;
+    border-top: 1px solid #444;
+    border-bottom: 1px solid #444;
+}
+
+/* Grid controls: light header on main */
+.grid-controls {
+    background: #f0f2f5;
+    border-bottom: 1px solid #e0e4e8;
+}
+
+#current-doc-label { margin-left: auto; font-size: 0.82em; color: #888; }
+
+/* btn-danger / btn-success as standalone full-width */
+#apply-cluster-btn  { background: #0d6efd; color: white; width: 100%; text-align:left; }
+#apply-cluster-btn:hover { background: #0b5ed7; }
+#remove-cluster-btn { background: #dc3545; color: white; width: 100%; text-align:left; }
+#remove-cluster-btn:hover { background: #b02a37; }
+#export-btn { background: #28a745; color: white; width: 100%; text-align:left; }
+#export-btn:hover { background: #1a8a16; }
+
+button:disabled { opacity: 0.35; cursor: not-allowed; }
+button:disabled:hover { background: inherit; }
+#apply-cluster-btn:disabled:hover  { background: #0d6efd; }
+#remove-cluster-btn:disabled:hover { background: #dc3545; }
+#export-btn:disabled:hover         { background: #28a745; }
+
+label.sidebar-label {
+    font-size: 0.68em;
+    color: #888;
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    display: block;
+    margin-bottom: 6px;
+}
+
+.filter-row { display: flex; align-items: center; gap: 8px; margin-top: 8px; }
+.filter-row input[type="checkbox"] { width: auto; }
+.inline-label { font-size: 0.85em; color: #ccc; text-transform: none; letter-spacing: 0; margin-bottom: 0; cursor: pointer; }

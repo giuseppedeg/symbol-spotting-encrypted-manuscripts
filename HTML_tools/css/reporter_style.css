@@ -1,0 +1,18 @@
+#metrics-display{
+    display: flex;
+    flex-direction: column;
+    gap: 0px;
+}
+
+#metrics-display h4{
+    margin-top: 15px;
+    border-top: 1px solid #ccc;
+    padding: 5px 3px;
+    background: #3a3d40;
+}
+
+#metrics-display h5{
+    margin-top: 6px;
+    background: linear-gradient(45deg, #555, transparent);
+    padding: 3px 2px;
+}

@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Symbol Clusterer Tool</title>
+    <link rel="stylesheet" href="css/shared.css">
+    <link rel="stylesheet" href="css/gt_clusterer_style.css">
+</head>
+<body>
+    <div class="app-container">
+        <aside class="sidebar">
+            <div class="sidebar-brand">
+                <span class="brand-title">⊞ Symbol Clusterer</span>
+                <a class="home-link" href="index.html">← home</a>
+            </div>
+
+            <div class="sidebar-section">
+                <label class="sidebar-label">Load JSON</label>
+                <input type="file" id="file-input" accept=".json">
+            </div>
+
+            <div class="sidebar-section">
+                <label class="sidebar-label">Filter Document</label>
+                <select id="doc-filter" disabled>
+                    <option value="all">All Documents</option>
+                </select>
+                <div class="filter-row">
+                    <input type="checkbox" id="hide-clustered-chk">
+                    <label for="hide-clustered-chk" class="inline-label">Hide Already Clustered</label>
+                </div>
+            </div>
+
+            <div class="sidebar-section">
+                <label class="sidebar-label">Filter by Cluster</label>
+                <select id="cluster-filter">
+                    <option value="all">All Clusters</option>
+                    <option value="none">Not Clustered</option>
+                </select>
+            </div>
+
+            <div class="sidebar-section">
+                <label class="sidebar-label">Assign Cluster ID</label>
+                <div class="input-group">
+                    <input type="number" id="cluster-id-input" placeholder="ID (e.g. 1)" value="1">
+                    <button id="apply-cluster-btn" disabled>▶ Apply Cluster</button>
+                    <button id="remove-cluster-btn" disabled>✕ Remove Cluster</button>
+                </div>
+                <p class="hint">Shortcut: press <strong>Enter</strong></p>
+            </div>
+
+            <div class="stats">
+                <div id="selection-count">Selected: 0</div>
+                <div id="total-count">Total symbols: 0</div>
+                <div id="visible-count">Visible: 0</div>
+            </div>
+
+            <div class="sidebar-footer">
+                <button id="export-btn" disabled>⬇ Export JSON</button>
+            </div>
+        </aside>
+
+        <main class="main-content" style="overflow:hidden; padding:0; display:flex; flex-direction:column;">
+            <header class="grid-controls">
+                <button class="btn-secondary" id="select-all-visible">Select Visible</button>
+                <button class="btn-secondary" id="deselect-all">Deselect All</button>
+                <span id="current-doc-label">No file loaded</span>
+            </header>
+            <div id="symbol-grid" class="symbol-grid">
+                <div class="empty-state">Load the symbols_extracted.json file to get started</div>
+            </div>
+        </main>
+    </div>
+    <script src="js/gt_clusterer.js"></script>
+</body>
+</html>

@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Symbol Tools — Home</title>
+    <link rel="stylesheet" href="css/shared.css">
+    <link rel="stylesheet" href="css/index_style.css">
+</head>
+<body>
+
+    <div class="header">
+        <h1>Symbol Tools</h1>
+        <p>Ground Truth Annotation Pipeline</p>
+    </div>
+
+    <div class="cards">
+
+        <a class="card" href="gt_clusterer.html" style="--card-color: #fd7e14;">
+            <span class="card-step">Step 1</span>
+            <div class="card-title">⊞ Symbol Clusterer</div>
+            <p class="card-desc">Assegna manualmente cluster ID ai simboli estratti. Shift-click per selezione multipla, Invio per applicare.</p>
+            <div class="card-steps">
+                <div class="step"><span class="step-num">1</span>Carica <code>symbols_extracted.json</code></div>
+                <div class="step"><span class="step-num">2</span>Seleziona simboli → assegna cluster ID</div>
+                <div class="step"><span class="step-num">3</span>Esporta <code>symbols_clustered.json</code></div>
+            </div>
+            <span class="card-open">Apri tool →</span>
+        </a>
+
+        <a class="card" href="gt_builder.html" style="--card-color: #0d6efd;">
+            <span class="card-step">Step 2</span>
+            <div class="card-title">⬡ GT Builder</div>
+            <p class="card-desc">Assegna etichette alfabeto a ogni cluster. Le annotazioni si propagano automaticamente a tutti i simboli del cluster.</p>
+            <div class="card-steps">
+                <div class="step"><span class="step-num">1</span>Carica <code>symbols_clustered.json</code></div>
+                <div class="step"><span class="step-num">2</span>Carica <code>alphabet_images.json</code></div>
+                <div class="step"><span class="step-num">3</span>Salva Ground Truth JSON</div>
+            </div>
+            <span class="card-open">Apri tool →</span>
+        </a>
+
+        <a class="card" href="reporter.html" style="--card-color: #28a745;">
+            <span class="card-step">Step 3</span>
+            <div class="card-title">◈ Retrieval Report</div>
+            <p class="card-desc">Valuta i risultati di retrieval simboli contro il ground truth. Filtro per score, confronto metodi, export metriche.</p>
+            <div class="card-steps">
+                <div class="step"><span class="step-num">1</span>Carica JSON risultati retrieval</div>
+                <div class="step"><span class="step-num">2</span>Carica Ground Truth JSON</div>
+                <div class="step"><span class="step-num">3</span>Annota e scarica CSV</div>
+            </div>
+            <span class="card-open">Apri tool →</span>
+        </a>
+
+        <a class="card" href="heatmap_editor.html" style="--card-color: #28a745;">
+            <span class="card-step">Step 4</span>
+            <div class="card-title">◈ Heatmap Editor</div>
+            <p class="card-desc">Crea e modifica mappe di calore per visualizzare i risultati di retrieval simboli.</p>
+            <div class="card-steps">
+                <div class="step"><span class="step-num">1</span>Utilizza il tool per avere una Hitmap dei risultati</div>
+            </div>
+            <span class="card-open">Apri tool →</span>
+        </a>
+
+    </div>
+
+    <div class="workflow">
+        <span class="wf-step">symbols_extracted.json</span>
+        <span class="wf-arrow">→</span>
+        <span class="wf-step">Clusterer</span>
+        <span class="wf-arrow">→</span>
+        <span class="wf-step">GT Builder</span>
+        <span class="wf-arrow">→</span>
+        <span class="wf-step">Retrieval Report</span>
+    </div>
+
+</body>
+</html>

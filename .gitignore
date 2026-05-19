@@ -1,0 +1,37 @@
+# Data and weights — too large for Git
+data/
+~checkpoints/
+checkpoints/
+*.pth
+*.pkl
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+.eggs/
+*.egg
+
+# Jupyter
+.ipynb_checkpoints/
+*.ipynb
+
+# Environments
+.env
+.venv
+env/
+venv/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Output
+output/
+results/
+
+# Copies and temp files
+*\ copy.*
+* copy.*
